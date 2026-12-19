@@ -1,0 +1,19 @@
+\begin{table}[!t]
+\caption{Mean errors between real and synthetic data}
+\label{tab:errors}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+Task & Generator & KS & TV & Corr.\ gap & Rate gap\\
+\midrule
+\tableinput errors.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.82\textwidth]{quality_gain.pdf}
+\caption{Each point is one generated batch. The vertical coordinate is the mean change in ROC-AUC over LR, RF and XGB, in percentage points (pp). Smaller gaps to the left indicate closer agreement in numeric correlations. Horizontal scales vary by dataset.}
+\label{fig:fidelity}
+\end{figure*}

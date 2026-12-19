@@ -1,0 +1,22 @@
+{
+  "python": "3.12.14",
+  "platform": "Darwin arm64",
+  "versions": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "sdv": "2.2.0",
+    "ctgan": "0.13.0",
+    "torch": "2.15.0",
+    "xgboost": "3.4.1",
+    "xlrd": "2.0.2"
+  },
+  "hashes": {
+    "prepare.py": "8de5b3e9d243fda73906f90b932ce6e29a0552c67b4ea87115c71dc114bdae5a",
+    "generate.py": "c6e5b218e36a7fd1144818a2763609af584b462d650cdb79bc101ec297319a8a",
+    "quality.py": "34448e0777af459b5c9417236af8e65b0fa83fc9c6ec7636d98f54ecbb1fc116",
+    "evaluate.py": "bc3f4c82c907b32eba78109f57970170dfd0e28b08ae5ae48857e3b2d2706a3f",
+    "protocol.md": "8ef378f0bb6856c6f5b156dee217794784ee34ef6b2a613ed9d1867c903a1c82"
+  }
+}

@@ -1,0 +1,56 @@
+\section{Introduction}
+A generator trained on 5,250 credit records sees no new customers. Its 583 additional examples can help only if they change the learning problem in a useful way. The earlier Adult study examined substitution and augmentation~\cite{prior}. Here we retain every available real example. We ask whether synthetic augmentation helps under scarcity, which tasks and classifiers benefit, and whether statistical fidelity predicts utility.
+
+\subsection{Related work}
+Xu et al.~\cite{xu} developed a conditional adversarial approach for mixed tables and evaluated a variational autoencoder for the same setting. The empirical value of synthetic examples also depends on the way they are used. Manousakas and Aydöre~\cite{man} distinguished general augmentation from interventions targeting class imbalance. Their results gave limited support for general training gains. Achterberg et al.~\cite{achter} studied synthesis that preserves information relevant to a task. This motivates measuring both the statistical properties of the generated rows and the change in predictive utility on the same batch.
+
+A common augmentation fraction makes the three generators comparable.
+
+\section{Experimental Design}
+\subsection{Data and prediction settings}
+Table~\ref{tab:data} shows the real partitions. Adult~\cite{adult} records whether annual income exceeds \$50,000. We retained the original pooled extract and its row assignments. Missing categorical values received an explicit category. The Bank Marketing task~\cite{bank} predicts subscription to a term deposit. We selected the full 45,211-row file and excluded call duration because a prediction made before a call cannot use its final length. We retained the recorded \emph{unknown} levels. The Credit task~\cite{credit} predicts default in the following month. We removed the identifier, treated demographic and repayment-status codes as categorical, and kept age and monetary amounts numeric.
+
+\begin{table}[t]
+\caption{Real data partitions and positive class prevalence}
+\label{tab:data}
+\centering\small
+\setlength{\tabcolsep}{3.9pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Dataset & Inputs & Train & Valid. & Test & Test pos.\\
+\midrule
+Adult & 14 & 34,189 & 7,326 & 7,327 & 23.9\%\\
+Bank & 15 & 31,647 & 6,782 & 6,782 & 11.7\%\\
+Credit & 23 & 21,000 & 4,500 & 4,500 & 22.1\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For Bank and Credit, we stratified by outcome with split seed 42, assigning approximately 70\% to training and dividing the remainder equally between validation and test. We reserved validation and held all model settings fixed. No source-row identifier appeared in two partitions. This is a row-level check. For example, the Bank extract does not supply a client key with which to guarantee separation of repeat contacts. The earlier study already reported results for the Adult test set. Adult therefore provides continuity with that study, while the two additional datasets extend the comparison.
+
+\subsection{Matched training conditions}
+For each dataset we sampled 25\%, 50\%, or 100\% of real training rows without replacement, preserving outcome proportions up to rounding. Five seeds (42, 123, 2024, 3407, 777) controlled subset draws, synthesis, shuffling and randomized learners. For each seed and budget, the baseline and all three augmented arms shared the same real rows. At 100\% the identities of the training rows were fixed.
+
+We fitted each synthesizer to the available subset alone, including its binary target. Neither held-out features nor held-out labels entered generation. We added $m=\mathrm{round}(n/9)$ labelled records to $n$ real ones. Thus $m/(m+n)$ was approximately 10\%, the shared fraction selected on validation in the earlier Adult work. This fraction was fixed for every task before the new scores were inspected. We did not rebalance the synthetic labels.
+
+The Gaussian copula used beta marginals for numeric variables. CTGAN and TVAE ran on CPU for 80 epochs with batches of 500, using SDV 2.2.0. Matching epochs preserves the original CTGAN budget but does not equalize compute or convergence. Each batch was reused across the three classifiers. The experiment produced 135 synthetic batches and 540 fitted classifiers, of which 135 were real-only baselines.
+
+\subsection{Classifiers and endpoints}
+We used the original Adult settings across all three tasks. Logistic regression (LR) used standardized numeric predictors, an L2 penalty with $C=0.1$ and the L-BFGS solver. Random forest (RF) used 200 trees, maximum depth 24 and at least five observations per leaf. XGBoost (XGB) used 200 trees of maximum depth six, learning rate 0.05 and row and column sampling fractions of 0.8. Each pipeline fitted its own one-hot encoder on the training frame and ignored unseen categories at prediction time.
+
+ROC-AUC was the primary endpoint. We also integrated the precision--recall curve by the trapezoidal rule (PR-AUC), which emphasizes performance on positive cases~\cite{pr}. Average precision is recorded separately. We computed positive-class F1 and balanced accuracy at a fixed probability threshold of 0.5. Balanced accuracy gives equal weight to sensitivity and specificity. Every evaluation used real test rows only.
+
+\section{Statistical Analysis}
+For a metric $M$ and matched seed $s$, we computed $d_s=M_{s,\mathrm{aug}}-M_{s,\mathrm{real}}$. We report each arm's mean and sample standard deviation (SD), and for each contrast the interval
+\begin{equation}
+ \bar d \ \pm\ t_{0.975,4}\,s_d/\sqrt{5}.
+ \label{eq:ci}
+\end{equation}
+An interval entirely above or below zero indicates a consistent direction under these repetitions. An interval containing zero leaves the direction uncertain. We applied Holm's procedure~\cite{holm} to the 81 two-sided paired tests within each endpoint as a sensitivity check. Five seeds on a common split give limited information about run-to-run variation. They cannot establish generalization across populations.
+
+To examine sensitivity to the particular test cases, we also estimated paired ROC-AUC intervals using DeLong placements~\cite{delong}. For each positive and negative test observation we averaged its paired placement differences across the five fitted model pairs before estimating the variance. This preserves the pairing across scores on the same cases. These normal intervals condition on the trained models and assume independent observations. They address a different source of variation from~(\ref{eq:ci}). A further sensitivity analysis excluded test rows with an exact predictor match anywhere in the real training partition.
+
+\subsection{Synthetic data quality}
+We compared each synthetic batch directly with its real fitting subset. For numeric features we averaged the Kolmogorov--Smirnov (KS) distances between empirical distributions. For categorical features we averaged total variation (TV), half the sum of absolute category-probability differences. For numeric feature pairs we averaged the absolute gaps between real and synthetic Spearman correlations, omitting and recording undefined pairs. We separately measured the absolute change in positive-class prevalence.
+
+We matched each batch's errors to its mean ROC-AUC change across the three classifiers. Within each dataset we computed a Spearman association across 45 batches. A negative coefficient means that smaller errors tended to accompany larger gains. We also centered both variables within generator and budget before reranking them to probe confounding. An exploratory diagnostic compared feature--target associations using Spearman coefficients for numeric features and Cramér's $V$ for categorical ones. These analyses share training observations and are descriptive.

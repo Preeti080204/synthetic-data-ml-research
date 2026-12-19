@@ -1,0 +1,10 @@
+{
+  "scores_checked": 540,
+  "batches_checked": 135,
+  "case_intervals": 81,
+  "case_higher": 1,
+  "case_lower": 34,
+  "case_uncertain": 46,
+  "warnings": 0,
+  "status": "passed"
+}

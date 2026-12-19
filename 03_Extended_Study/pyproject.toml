@@ -1,0 +1,38 @@
+[project]
+name = "synthetic-data-ml"
+version = "0.1.0"
+description = "Synthetic augmentation on Adult, Bank Marketing and Credit Default."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+authors = [{ name = "Preeti Gorial" }]
+dependencies = [
+    "pandas>=2.2.3",
+    "numpy>=2.1",
+    "scikit-learn>=1.5",
+    "xgboost>=2.1",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "scipy>=1.14",
+    "joblib>=1.4",
+    "fpdf2>=2.8",
+    "markdown>=3.7",
+    "sdv>=2.2.0",
+    "pyyaml>=6.0.3",
+    "python-docx>=1.2.0",
+    "xlrd==2.0.2",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "nbformat>=5.10",
+    "nbclient>=0.10",
+    "ipykernel>=6.29",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+addopts = ["-q"]

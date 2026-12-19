@@ -1,0 +1,32 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{iftex,amsmath,graphicx,booktabs,xcolor,url}
+\ifPDFTeX
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\else
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
+\usepackage[hidelinks,unicode]{hyperref}
+\definecolor{navy}{HTML}{123650}
+\definecolor{teal}{HTML}{006F71}
+\hypersetup{pdfauthor={Preeti Gorial},pdftitle={When Does Synthetic Data Augmentation Help? Evidence from Three Tabular Classification Tasks}}
+\urlstyle{same}
+\makeatletter
+\let\tableinput\@@input
+\makeatother
+\begin{document}
+\title{\textcolor{navy}{When Does Synthetic Data Augmentation Help?\\Evidence from Three Tabular Classification Tasks}}
+\author{\IEEEauthorblockN{Preeti Gorial}
+\IEEEauthorblockA{\textit{Université de Technologie de Troyes (UTT)}\\Troyes, France}}
+\maketitle
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+\begin{IEEEkeywords}
+synthetic tabular data, data augmentation, classification, statistical fidelity, predictive utility
+\end{IEEEkeywords}
+\input{method}
+\input{findings}
+\input{references}
+\end{document}

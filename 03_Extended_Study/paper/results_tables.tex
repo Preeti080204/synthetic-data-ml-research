@@ -1,0 +1,36 @@
+\begin{table}[!t]
+\caption{Directions of 81 matched contrasts per endpoint}
+\label{tab:counts}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{95\% seed interval} & \multicolumn{2}{c}{Holm $p<.05$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+Metric & Higher & Unclear & Lower & Higher & Lower\\
+\midrule
+\tableinput counts.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\caption{Mean change from real-only training in percentage points}
+\label{tab:effects}
+\centering\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{llrrrr}
+\toprule
+Task & Generator & ROC-AUC & PR-AUC & F1 & Bal.\ acc.\\
+\midrule
+\tableinput effects.tex 
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=.88\textwidth]{matched_roc.pdf}
+\caption{Mean paired changes and 95\% seed intervals for all 81 comparisons. Each row gives the real training budget and classifier. Hollow markers indicate intervals containing zero. Positive changes favor augmentation. Each panel uses its own horizontal scale.}
+\label{fig:forest}
+\end{figure*}
